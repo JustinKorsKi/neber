@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter For You</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=EB+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  background:#0c0103;
+  width:100vw;height:100vh;
+  overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'EB Garamond',serif;
+}
+
+/* CANVAS */
+#stars,#hearts{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+}
+#stars{z-index:0}
+#hearts{z-index:200}
+
+/* STAGE */
+.stage{
+  position:relative;
+  z-index:10;
+  width:min(460px,90vw);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  animation:float 5s ease-in-out infinite;
+}
+.stage.opened{animation:none}
+
+/* ENVELOPE */
+.envelope{
+  position:relative;
+  width:100%;
+  height:0;
+  padding-bottom:64%;
+  cursor:pointer;
+  filter:drop-shadow(0 20px 60px rgba(180,0,20,.45));
+}
+
+.env-body,
+.env-left,
+.env-right,
+.env-bottom{
+  position:absolute;inset:0;border-radius:4px;
+}
+
+.env-body{
+  background:linear-gradient(170deg,#7a0010,#380005);
+}
+
+.env-left{
+  background:linear-gradient(to right,#4a0008,#680010,transparent);
+  clip-path:polygon(0 0,52% 50%,0 100%);
+}
+
+.env-right{
+  background:linear-gradient(to left,#4a0008,#680010,transparent);
+  clip-path:polygon(100% 0,48% 50%,100% 100%);
+}
+
+.env-bottom{
+  background:linear-gradient(to top,#5e0010,#780010);
+  clip-path:polygon(0 100%,50% 42%,100% 100%);
+}
+
+.env-flap{
+  position:absolute;top:0;left:0;right:0;
+  height:54%;
+  background:linear-gradient(165deg,#960018,#6e000e);
+  clip-path:polygon(0 0,50% 100%,100% 0);
+  transform-origin:top center;
+  transition:transform 1.3s cubic-bezier(.4,0,.2,1);
+  z-index:5;
+}
+.envelope.open .env-flap{
+  transform:rotateX(-185deg);
+}
+
+/* PAPER (START SMALL) */
+.paper{
+  position:fixed;
+  top:50%;left:50%;
+  width:min(520px,90vw);
+  max-height:80vh;
+  overflow-y:auto;
+
+  background:#fff9f0;
+  border-radius:6px;
+  box-shadow:0 20px 60px rgba(0,0,0,.5);
+
+  padding:30px;
+
+  transform:translate(-50%,-50%) scale(.1);
+  opacity:0;
+  transition:all 1.6s cubic-bezier(.22,1,.36,1);
+  z-index:150;
+}
+
+/* CENTERED STATE */
+.envelope.open + .paper,
+.paper.show{
+  transform:translate(-50%,-50%) scale(1);
+  opacity:1;
+}
+
+/* TEXT */
+.p-date{font-size:.75rem;color:#6b2a2a;margin-bottom:15px;font-style:italic}
+.p-salut{font-family:'Great Vibes',cursive;font-size:2rem;color:#7a0010;margin-bottom:15px}
+.p-body{font-size:1rem;line-height:1.9;color:#360a0a;margin-bottom:20px}
+.p-close{font-family:'Great Vibes',cursive;font-size:1.6rem;color:#7a0010;text-align:right}
+
+/* HINT */
+.hint{
+  margin-top:25px;
+  font-size:.75rem;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  color:rgba(220,80,90,.35);
+  animation:breathe 2.4s ease-in-out infinite;
+}
+
+.caption{
+  margin-top:20px;
+  font-family:'Great Vibes',cursive;
+  font-size:2rem;
+  color:rgba(220,80,90,.8);
+  opacity:0;
+  transition:opacity 1s ease;
+}
+.caption.show{opacity:1}
+
+/* ANIMATIONS */
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+}
+@keyframes breathe{
+  0%,100%{opacity:.3}
+  50%{opacity:.7}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+<canvas id="hearts"></canvas>
+
+<div class="stage">
+  <div class="envelope" id="env">
+    <div class="env-body"></div>
+    <div class="env-left"></div>
+    <div class="env-right"></div>
+    <div class="env-bottom"></div>
+    <div class="env-flap"></div>
+  </div>
+
+  <div class="hint" id="hint">tap to open</div>
+  <div class="caption" id="caption">Happy Anniversary, my love ♥</div>
+</div>
+
+<!-- PAPER OUTSIDE ENVELOPE FOR TRUE CENTER -->
+<div class="paper" id="paper">
+  <div class="p-date">Wangbies</div>
+  <div class="p-salut">My Dearest Love,</div>
+  <div class="p-body">
+   Hi love, feel ko indi mo ni makita kay e di ko bal an paano e send ang link kag tulog ka na kung makita mo ni, First I would like to say HAPPY ANNIVERSARY BABYYYYYYYY! LETSGOOO HAHAHHAHAH diri nalang ta asta love, HAAHAHAH joke lang love. Love, Thank you for everything for the constant reassurance pagiging kind mo sa akon and sa mga bagay nga gina buligan moko love, lately ma feel ko nga ikaw nalang ga bulig sa akon permi. Baby Thank you so much for being a kind Girlfriend, Thank you so much love. I appreciate everything nga gina himo mo love, Always know that proud ako sa imo. Keep pursuing your dreams baby ari lang ko diri. As I always say himua lang kung gusto mo, dont hesitate permi love ha. I cant believe nga naka abot ta sini ka dugay, I hope and pray nga mag strong pa atong relationship and bond naton together. Always know if may mga hardship man ta ma face dapat e face gid nato duwa without blaming each other. Once again love, Happy Anniversary Baby, Let’s enjoy our day together. I love you always.
+    <br><br>
+  </div>
+  <div class="p-close">
+    Yours, Truly<br>
+    Justin Wangbo
+  </div>
+</div>
+
+<script>
+let opened=false;
+function openLetter(){
+  if(opened)return;
+  opened=true;
+
+  document.getElementById('env').classList.add('open');
+  document.querySelector('.stage').classList.add('opened');
+  document.getElementById('hint').style.opacity='0';
+
+  setTimeout(()=>{
+    document.getElementById('paper').classList.add('show');
+    document.getElementById('caption').classList.add('show');
+  },1200);
+}
+
+document.getElementById('env').addEventListener('click',openLetter);
+setTimeout(openLetter,3000);
+</script>
+
+</body>
+</html>
